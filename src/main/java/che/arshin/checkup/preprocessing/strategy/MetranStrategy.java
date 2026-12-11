@@ -26,8 +26,8 @@ public class MetranStrategy implements PreProcessingStrategy{
         MIRequest request = new MIRequest();
         request.setMiType("*метран*");
         String model = mi.getModel();
-        int start = model.indexOf('-') + 1;
 
+        int start = model.indexOf('-') + 1;
         int end = start;
         while (end < model.length() && Character.isDigit(model.charAt(end))){
             end++;

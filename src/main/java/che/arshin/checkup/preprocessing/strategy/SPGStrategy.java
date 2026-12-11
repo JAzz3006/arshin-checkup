@@ -22,7 +22,7 @@ public class SPGStrategy implements PreProcessingStrategy{
     @Override
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
-        request.setMiType("СПГ");
+        request.setMiType("*СПГ*");
         return request;
     }
 }

@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 public class SG16MStrategy implements PreProcessingStrategy{
 
     private static final List<Pattern> SG16M_PATTERN = List.of(
-            Pattern.compile("^СГ 16.+", Pattern.UNICODE_CASE)
+            Pattern.compile("^СГ 16", Pattern.UNICODE_CASE)
     );
 
     @Override
@@ -23,8 +23,8 @@ public class SG16MStrategy implements PreProcessingStrategy{
     @Override
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
-        request.setMiType("СГ");
-        request.setModification("СГ16");
+        request.setMiType("*СГ*");
+        request.setModification("*СГ16*");
         return request;
     }
 }

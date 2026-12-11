@@ -1,9 +1,6 @@
 package che.arshin.checkup.preprocessing.service;
 import che.arshin.checkup.entity.MeasuringInstrument;
-import che.arshin.checkup.exception.MultipleMatchedStrategiesException;
-import che.arshin.checkup.exception.PreprocessForbiddenException;
-import che.arshin.checkup.exception.ReportWritingException;
-import che.arshin.checkup.exception.StrategyNotFoundException;
+import che.arshin.checkup.exception.*;
 import che.arshin.checkup.mapper.MIMapper;
 import che.arshin.checkup.preprocessing.strategy.PreProcessingStrategy;
 import che.arshin.checkup.service.MIService;
@@ -76,39 +73,42 @@ public class ProcessingService {
         List<PreProcessResult> results = new ArrayList<>();
         List<MeasuringInstrument> mis = miService.findAllMI();
         for (MeasuringInstrument mi : mis) {
-
-            if (mi.getModel() == null ||
-                    mi.getModel().isBlank() ||
-                    mi.getSerialNumber() == null ||
-                    mi.getSerialNumber().isBlank()){
-                MIRequest request = new MIRequest();
-                request.setAutoCheckUp(false);
-                miService.updateMI(mi.getId(), miMapper.from(request));
-                results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NOT_AUTO_CHECKABLE, "Отсутствует модель или серийный номер"));
-                continue;
-            }
-
-            if (mi.getModel().toLowerCase(Locale.ROOT).contains("акт") ||
-                    mi.getModel().toLowerCase(Locale.ROOT).contains("нет корректора")){
-                MIRequest request = new MIRequest();
-                request.setAutoCheckUp(false);
-                miService.updateMI(mi.getId(), miMapper.from(request));
-                results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NOT_MEASURING_INSTRUMENT, "Не является СИ"));
-                continue;
-            }
-
-            if (Boolean.FALSE.equals(mi.getApplicability())){ //TODO: для вывода СИ из состояния "непригодно" нужен отдельный метод
-                results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NOT_APPLICABLE, "СИ непригодно"));
-                continue;
-            }
-
             try {
-                preProcessOne(mi);
-                results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.PROCESSED, "OK"));
+                if (mi.getModel() == null ||
+                        mi.getModel().isBlank() ||
+                        mi.getSerialNumber() == null ||
+                        mi.getSerialNumber().isBlank()){
+                    MIRequest request = new MIRequest();
+                    request.setAutoCheckUp(false);
+                    miService.updateMI(mi.getId(), miMapper.from(request));
+                    results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NOT_AUTO_CHECKABLE, "Отсутствует модель или серийный номер"));
+                    continue;
+                }
+
+                if (mi.getModel().toLowerCase(Locale.ROOT).contains("акт") ||
+                        mi.getModel().toLowerCase(Locale.ROOT).contains("нет корректора")){
+                    MIRequest request = new MIRequest();
+                    request.setAutoCheckUp(false);
+                    miService.updateMI(mi.getId(), miMapper.from(request));
+                    results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NOT_MEASURING_INSTRUMENT, "Не является СИ"));
+                    continue;
+                }
+
+                if (Boolean.FALSE.equals(mi.getApplicability())){ //TODO: для вывода СИ из состояния "непригодно" нужен отдельный метод
+                    results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NOT_APPLICABLE, "СИ непригодно"));
+                    continue;
+                }
+
+                    preProcessOne(mi);
+                    results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.PROCESSED, "OK"));
             } catch (StrategyNotFoundException e) {
                 results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NO_STRATEGY_FOUND, e.getMessage()));
+            } catch (ModificationNotFoundException e) {
+                results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NO_MODIFICATION_FOUND, e.getMessage()));
             } catch (MultipleMatchedStrategiesException e) {
                 results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.MULTIPLE_STRATEGIES_FOUND, e.getMessage()));
+            } catch (MultipleModificationException e) {
+                results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.MULTIPLE_MODIFICATIONS_FOUND, e.getMessage()));
             }catch (PreprocessForbiddenException e){
                 results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NOT_PRE_PROCESSABLE, e.getMessage()));
             } catch (Exception e) {

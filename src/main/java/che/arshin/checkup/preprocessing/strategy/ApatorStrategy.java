@@ -23,6 +23,7 @@ public class ApatorStrategy implements PreProcessingStrategy{
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
         request.setModification("*apator*");
+        request.setMiTitle("*газ*");
         return request;
     }
 }

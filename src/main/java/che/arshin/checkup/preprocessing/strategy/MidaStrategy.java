@@ -22,7 +22,7 @@ public class MidaStrategy implements PreProcessingStrategy{
     @Override
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
-        request.setMiType("МИДА");
+        request.setMiType("*МИДА-*");
         return request;
     }
 }

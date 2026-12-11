@@ -25,10 +25,10 @@ public class TPTDashStrategy implements PreProcessingStrategy{
     public MIRequest process(MeasuringInstrument mi) {
         if (mi == null) throw new NoMeasuringInstrumentException("СИ не передано");
         MIRequest request = new MIRequest();
-        request.setMiType("ТПТ");
+        request.setMiType("*ТПТ*");
         String model = mi.getModel();
-        int start = model.indexOf('-') + 1;
 
+        int start = model.indexOf('-') + 1;
         int end = start;
         while (end < model.length() && !Character.isWhitespace(model.charAt(end))){
             end++;
@@ -36,7 +36,7 @@ public class TPTDashStrategy implements PreProcessingStrategy{
         String modification = model.substring(start, end);
 
         if (!modification.isBlank()){
-            request.setModification(modification);
+            request.setModification("*" + modification + "*");
         }else request.setModification(null);
 
         return request;

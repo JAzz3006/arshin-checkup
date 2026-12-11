@@ -11,4 +11,5 @@ public class ArshinQuery {
     private String serialNumber;
     private String modification;
     private String miSearchNumber;
+    private String miTitle;
 }

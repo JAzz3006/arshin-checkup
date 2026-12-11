@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 public class SGDashEKStrategy implements PreProcessingStrategy{
 
     private static final List<Pattern> SGDashEK_PATTERN = List.of(
-            Pattern.compile("^СГ-ЭК.+", Pattern.UNICODE_CASE)
+            Pattern.compile("^СГ-ЭК", Pattern.UNICODE_CASE)
     );
 
     @Override
@@ -22,7 +22,7 @@ public class SGDashEKStrategy implements PreProcessingStrategy{
     @Override
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
-        request.setMiType("СГ-ЭК");
+        request.setMiType("*СГ-ЭК*");
         return request;
     }
 }

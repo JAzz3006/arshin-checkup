@@ -3,7 +3,6 @@ import che.arshin.checkup.client.dto.ArshinResponse;
 import che.arshin.checkup.exception.BadArshinResponseException;
 import che.arshin.checkup.web.dto.ArshinQuery;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.*;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,8 +33,7 @@ public class ArshinClient {
     }
 
     private HttpUrl buildUrl(ArshinQuery arshinQuery) {
-        String searchNumber = arshinQuery.getMiSearchNumber() != null &&
-                !arshinQuery.getMiSearchNumber().isBlank() ?
+        String searchNumber = arshinQuery.getMiSearchNumber() != null && !arshinQuery.getMiSearchNumber().isBlank() ?
                 arshinQuery.getMiSearchNumber() : arshinQuery.getSerialNumber();
 
         HttpUrl.Builder builder = Objects.requireNonNull(HttpUrl.parse(baseUrl))
@@ -63,6 +61,12 @@ public class ArshinClient {
             builder.addQueryParameter(
                     "fq",
                     "mi.mitype:" + arshinQuery.getMiType()
+            );
+        }
+        if (arshinQuery.getMiTitle() != null && !arshinQuery.getMiTitle().isBlank()){
+            builder.addQueryParameter(
+                    "fq",
+                    "mi.mititle:" + arshinQuery.getMiTitle()
             );
         }
 

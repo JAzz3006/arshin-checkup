@@ -22,10 +22,13 @@ public class TekonStrategy implements PreProcessingStrategy{
     @Override
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
-        request.setMiType("тэкон");
-        if (mi.getSerialNumber().matches("^[0?]/.*")){
-            String serialNumber = mi.getSerialNumber().substring(2);
-            request.setMiSearchNumber(serialNumber);
+        request.setMiType("тэкон*");
+        if (mi.getSerialNumber().matches("^0{1,3}[1-9]?/[0-9]+")){
+            int start = mi.getSerialNumber().indexOf('/') + 1;
+            String serialNumber = mi.getSerialNumber().substring(start);
+            request.setMiSearchNumber("*" + serialNumber);
+        }else {
+            request.setMiSearchNumber("*" + mi.getSerialNumber());
         }
         return request;
     }

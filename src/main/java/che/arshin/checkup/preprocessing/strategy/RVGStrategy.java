@@ -22,7 +22,7 @@ public class RVGStrategy implements PreProcessingStrategy{
     @Override
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
-        request.setMiType("RVG");
+        request.setMiType("*RVG*");
         return request;
     }
 }

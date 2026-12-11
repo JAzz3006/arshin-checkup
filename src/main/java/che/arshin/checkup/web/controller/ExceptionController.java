@@ -20,8 +20,24 @@ public class ExceptionController {
                 .body(new ErrorResponse(e.getMessage()));
     }
 
+    @ExceptionHandler(MultipleModificationException.class)
+    public ResponseEntity<ErrorResponse> handleMultipleModificationException(MultipleModificationException e){
+        log.warn(e.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(e.getMessage()));
+    }
+
     @ExceptionHandler(StrategyNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleStrategyNotFoundException(StrategyNotFoundException e){
+        log.warn(e.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.UNPROCESSABLE_CONTENT)
+                .body(new ErrorResponse(e.getMessage()));
+    }
+
+    @ExceptionHandler(ModificationNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleModificationNotFoundException(ModificationNotFoundException e){
         log.warn(e.getMessage());
         return ResponseEntity
                 .status(HttpStatus.UNPROCESSABLE_CONTENT)

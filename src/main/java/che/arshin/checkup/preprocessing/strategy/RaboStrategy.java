@@ -22,7 +22,7 @@ public class RaboStrategy implements PreProcessingStrategy {
     @Override
     public MIRequest process(MeasuringInstrument mi) {
         MIRequest request = new MIRequest();
-        request.setMiType("rabo");
+        request.setMiType("*rabo*");
         return request;
     }
 }
