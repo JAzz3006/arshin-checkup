@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
@@ -17,6 +18,19 @@ public class ProcessingController {
 
     @PostMapping("/all")
     public ResponseEntity<Map<PreProcessStatus, Long>> preprocessAllMI(){
-        return ResponseEntity.ok(processingService.preProcessManager());
+        return ResponseEntity.ok(
+                processingService.preProcessManager(
+                        processingService.preProcessAll()
+                )
+        );
+    }
+
+    @PostMapping("/by-pattern")
+    public ResponseEntity<Map<PreProcessStatus, Long>> preprocessByPattern(@RequestParam String pattern){
+        return ResponseEntity.ok(
+                processingService.preProcessManager(
+                        processingService.preProcessByPattern(pattern)
+                )
+        );
     }
 }

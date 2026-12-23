@@ -19,6 +19,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.regex.Pattern;
 
 @Service
 @RequiredArgsConstructor
@@ -32,8 +33,7 @@ public class ProcessingService {
     private final MIService miService;
     private final MIMapper miMapper;
 
-    public Map<PreProcessStatus, Long> preProcessManager(){
-        List<PreProcessResult> results = preProcessAll();
+    public Map<PreProcessStatus, Long> preProcessManager(List<PreProcessResult> results){
         try{
             Path reportPath = preProcessReportWriter(results);
             log.info("Отчет о препроцессинге сохранен в файл {}", reportPath);
@@ -66,12 +66,11 @@ public class ProcessingService {
 
         MIRequest request = matchedStrategies.getFirst().process(mi);
 
-        miService.updateMI(mi.getId(), miMapper.from(request));
+        miService.updateSearchCriteria(mi.getId(), miMapper.from(request));
     }
 
-    public List<PreProcessResult> preProcessAll(){
+    public List<PreProcessResult> preProcessMany(List<MeasuringInstrument> mis){
         List<PreProcessResult> results = new ArrayList<>();
-        List<MeasuringInstrument> mis = miService.findAllMI();
         for (MeasuringInstrument mi : mis) {
             try {
                 if (mi.getModel() == null ||
@@ -99,8 +98,8 @@ public class ProcessingService {
                     continue;
                 }
 
-                    preProcessOne(mi);
-                    results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.PROCESSED, "OK"));
+                preProcessOne(mi);
+                results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.PROCESSED, "OK"));
             } catch (StrategyNotFoundException e) {
                 results.add(buildResult(mi.getId(), mi.getModel(), mi.getSerialNumber(), PreProcessStatus.NO_STRATEGY_FOUND, e.getMessage()));
             } catch (ModificationNotFoundException e) {
@@ -117,6 +116,28 @@ public class ProcessingService {
             }
         }
         return results;
+    }
+
+    public List<PreProcessResult> preProcessAll(){
+        List<MeasuringInstrument> mis = miService.findAllMI();
+        return preProcessMany(mis);
+    }
+
+    public List<PreProcessResult> preProcessByPattern(String pattern){
+        if (pattern == null || pattern.isBlank()){
+            throw new IllegalArgumentException("Не задан шаблон модели СИ");
+        }
+        Pattern mainPattern = Pattern.compile(
+                pattern,
+                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+        );
+
+        List<MeasuringInstrument> matches = miService.findAllMI().stream()
+                .filter(mi -> mi.getModel() != null)
+                .filter(mi -> !mi.getModel().isBlank())
+                .filter(mi -> mainPattern.matcher(mi.getModel()).find())
+                .toList();
+        return preProcessMany(matches);
     }
 
     public Path preProcessReportWriter(List<PreProcessResult> results) throws IOException {

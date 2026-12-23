@@ -15,7 +15,14 @@
     <div class="text-align-left">
         <a href="checkup.html">&lt;&lt;назад</a>
     </div>
+
     <div class="button-group">
+        <div class="pattern-group">
+            <button type="button" onclick="preProcessByPattern()">
+                Предварительная обработака по шаблону
+            </button>
+            <input type="text" id="preprocess-pattern" placeholder="Введите шаблон модели СИ">
+        </div>
         <button type="button" onclick="preProcessAll()">
             Предварительная обработака всех СИ
         </button>

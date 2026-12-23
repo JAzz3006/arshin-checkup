@@ -3,6 +3,7 @@ import che.arshin.checkup.entity.MeasuringInstrument;
 import che.arshin.checkup.exception.ModificationNotFoundException;
 import che.arshin.checkup.exception.MultipleModificationException;
 import che.arshin.checkup.preprocessing.model.SearchCriteria;
+import che.arshin.checkup.preprocessing.utils.PreProcessingUtils;
 import che.arshin.checkup.web.dto.MIRequest;
 import org.springframework.stereotype.Component;
 import java.util.List;
@@ -41,17 +42,11 @@ public class TSPDashNumberStrategy implements PreProcessingStrategy{
 
     @Override
     public MIRequest process(MeasuringInstrument mi) {
+        SearchCriteria criteria = PreProcessingUtils.resolveByModification(
+                mi.getModel(),
+                MODIFICATIONS
+        );
         MIRequest request = new MIRequest();
-        List<SearchCriteria> criteriaList = MODIFICATIONS.entrySet().stream()
-                .filter(e -> mi.getModel().toLowerCase(Locale.ROOT).startsWith(e.getKey().toLowerCase(Locale.ROOT)))
-                .map(e -> e.getValue())
-                .toList();
-        if (criteriaList.size() > 1){
-            throw new MultipleModificationException("Не получилось однозначно определить модификацию для " + mi.getModel());
-        }
-        SearchCriteria criteria = criteriaList.stream()
-                .findFirst()
-                .orElseThrow(() -> new ModificationNotFoundException("Не найдена модификация для " + mi.getModel()));
         request.setModification(criteria.modification());
         request.setMiTitle(criteria.miTitle());
         request.setMiType(criteria.miType());

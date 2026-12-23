@@ -16,6 +16,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import che.arshin.checkup.exception.BadArshinResponseException;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -85,6 +87,16 @@ public class MIService {
         MeasuringInstrument currentMI = findMIById(id);
         BeanUtils.copyNonNullProperties(mi, currentMI);
         return miRepository.save(currentMI);
+    }
+
+    @Transactional
+    public MeasuringInstrument updateSearchCriteria(Long id, MeasuringInstrument mi){
+        MeasuringInstrument currentMi = findMIById(id);
+        currentMi.setMiType(mi.getMiType());
+        currentMi.setModification(mi.getModification());
+        currentMi.setMiTitle(mi.getMiTitle());
+        currentMi.setMiSearchNumber(mi.getMiSearchNumber());
+        return miRepository.save(currentMi);
     }
 
     public void deleteMIById(Long id){

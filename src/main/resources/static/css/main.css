@@ -76,6 +76,12 @@ th, td {
 
 .button-group button {
     width: 180px;
+    align-items: flex-start;
+}
+.pattern-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .options-container {
@@ -186,6 +192,7 @@ th, td {
     opacity: 0.4;
     cursor: default;
 }
+
 
 [hidden] {
     display: none !important;
