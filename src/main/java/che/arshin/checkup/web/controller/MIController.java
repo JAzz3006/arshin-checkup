@@ -48,6 +48,25 @@ public class MIController {
         );
     }
 
+    @GetMapping("/by-pattern")
+    public ResponseEntity<MIListResponse> getAllMIByPattern(
+            @RequestParam String pattern,
+            @RequestParam (defaultValue = "0") int page,
+            @RequestParam (defaultValue = "30") int size
+    ){
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("id").ascending()
+        );
+
+        return ResponseEntity.ok(
+                miMapper.from(
+                        miService.findMIByPattern(pageable, pattern)
+                )
+        );
+    }
+
     @GetMapping()
     public ResponseEntity<MIListResponse> gelAllMI(
             @RequestParam int page,

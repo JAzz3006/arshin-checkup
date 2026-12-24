@@ -69,8 +69,13 @@ public class MIService {
         return miRepository.findAllNumberRange(min, max);
     }
 
+
     public Page<MeasuringInstrument> findAllMI(Pageable pageable){
         return miRepository.findAll(pageable);
+    }
+
+    public Page<MeasuringInstrument> findMIByPattern(Pageable pageable, String pattern){
+        return miRepository.findAllByPattern(pageable, pattern);
     }
 
     public Page<MeasuringInstrument> findAllMIVerificationNeeded(Pageable pageable){

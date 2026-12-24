@@ -24,6 +24,16 @@ public interface MIRepository
     );
 
     @Query("""
+            SELECT mi 
+            FROM MeasuringInstrument mi 
+            WHERE (mi.model ilike :pattern)
+            """)
+    Page<MeasuringInstrument> findAllByPattern(
+            Pageable pageable,
+            @Param("pattern") String pattern
+    );
+
+    @Query("""
             SELECT mi
             FROM MeasuringInstrument mi
             WHERE mi.modification = '75' AND CAST(mi.serialNumber AS Long) between :min and :max

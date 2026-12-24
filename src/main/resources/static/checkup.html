@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Arshin Checkup</title>
+    <link rel="icon" type="image/x-icon" href="/arshin-checkup.ico">
 
     <link rel="stylesheet" href="css/main.css">
 </head>
@@ -20,29 +21,39 @@
     <button type="button" id="check-selected">
         Проверить выделенные
     </button>
+    <div class="by-pattern" id="input-pattern">
+        <button type="button" id="show-by-pattern">
+            Выборка по шаблону
+        </button>
+        <input type="text" id="mi-pattern" placeholder="Шаблон наим. модели СИ">
+    </div>
 </div>
-<table>
-    <thead>
-    <tr>
-        <th>
-            <input type="checkbox" id="select-all">
-        </th>
-        <th>ID</th>
-        <th>Модель</th>
-        <th>Серийный номер</th>
-        <th>Дата поверки</th>
-        <th>Действительна до</th>
-        <th>Юр. лицо</th>
-        <th>Площадка</th>
-        <th>Населенный пункт</th>
-        <th>Адрес</th>
-    </tr>
-    </thead>
+<div class="table-container">
+    <img src="/images/metran150ta2.png"
+         class="side-image"
+         alt="Arshin Checkup">
+    <table>
+        <thead>
+        <tr>
+            <th>
+                <input type="checkbox" id="select-all">
+            </th>
+            <th>ID</th>
+            <th>Модель</th>
+            <th>Серийный номер</th>
+            <th>Дата поверки</th>
+            <th>Действительна до</th>
+            <th>Юр. лицо</th>
+            <th>Площадка</th>
+            <th>Населенный пункт</th>
+            <th>Адрес</th>
+        </tr>
+        </thead>
 
-    <tbody id="mi-table-body">
-    </tbody>
-</table>
-
+        <tbody id="mi-table-body">
+        </tbody>
+    </table>
+</div>
 <div class="pagination">
     <a href="#" id="page-backward"> << </a>
     <p id = "page-number">-</p>

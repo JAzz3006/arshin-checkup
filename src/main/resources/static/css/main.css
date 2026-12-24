@@ -84,6 +84,12 @@ th, td {
     gap: 5px;
 }
 
+.by-pattern {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
 .options-container {
     padding: 15px 25px;
     background-color: #fafafa;
@@ -181,6 +187,29 @@ th, td {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+}
+
+.table-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+}
+
+.side-image {
+    width: 200px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.bottom-image {
+    width: 800px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.gas_node_results {
+    text-align: center;
 }
 
 .apply-verification-button:hover:not(:disabled) {

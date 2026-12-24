@@ -6,6 +6,7 @@
     <title>Конфигурация</title>
 
     <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/x-icon" href="/arshin-checkup.ico">
 </head>
 
 <body>
@@ -31,17 +32,22 @@
         </button>
     </div>
     <div class="subtitle" id="result-preprocess"></div>
-    <table>
-        <thead>
-        <tr>
-            <th>Статус</th>
-            <th>Количество</th>
-        </tr>
-        </thead>
+    <div class="table-container">
+        <img src="/images/gas_meter.png"
+             class="side-image"
+             alt="Arshin Checkup">
+        <table>
+            <thead>
+            <tr>
+                <th>Статус</th>
+                <th>Количество</th>
+            </tr>
+            </thead>
 
-        <tbody id="preprocess-summary-table-body">
-        </tbody>
-    </table>
+            <tbody id="preprocess-summary-table-body">
+            </tbody>
+        </table>
+    </div>
 
     <script src="js/config.js"></script>
 </body>
